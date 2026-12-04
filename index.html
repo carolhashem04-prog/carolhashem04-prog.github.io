@@ -1,0 +1,777 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Carol Hashem · Portfolio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@200;300;400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: quiet, exact, confident; an architecture portfolio for a chemical engineer.
+   IDEA: a drawing set. Every experience is one sheet, with a title block, drawn figures and evidence.
+   PICTURE: a single plant elevation in thin line, where each unit is one experience.
+   COLOUR and TYPE: drafting paper white, graphite ink, one ultramarine line; Inter Tight, very light at large sizes.
+   LAYOUT: wide margins, hairline rules, a title block beside each title, figures on full-width plates. */
+:root{color-scheme:light dark;
+--bg:light-dark(#fbfbf9,#111213);--ink:light-dark(#141414,#ecebe6);--mute:light-dark(#66665f,#a09f99);
+--line:light-dark(#d8d7d1,#2d2e30);--plate:light-dark(#f0efeb,#191a1c);--acc:light-dark(#2638f0,#9aa2ff);--accs:light-dark(#2638f01a,#9aa2ff22)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 "Inter Tight",system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration-color:var(--line);text-underline-offset:3px}
+a:hover{text-decoration-color:var(--acc)}
+a:focus-visible,button:focus-visible{outline:2px solid var(--acc);outline-offset:3px;border-radius:2px}
+.band{padding:clamp(28px,4vw,64px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.fig{position:relative;min-height:340px}.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+.scroll{overflow-x:auto}
+header{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.bar{max-width:1240px;margin:0 auto;display:flex;align-items:center;gap:24px;padding:14px max(5vw,16px)}
+.name{font-weight:500;text-decoration:none;white-space:nowrap}
+nav{display:flex;gap:4px;margin-left:auto;overflow-x:auto;scrollbar-width:none}
+nav a{flex:none;text-decoration:none;color:var(--mute);padding:8px 10px;border-radius:2px;font-size:15px;min-height:40px;display:flex;align-items:center}
+nav a:hover{color:var(--ink)}
+nav a[aria-current=page]{color:var(--ink);box-shadow:inset 0 -1px 0 var(--acc)}
+.view{display:none}.view.on{display:block;animation:in .45s ease}
+@keyframes in{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){.view.on{animation:none}}
+h1,h2,h3{font-weight:300;line-height:1.05;text-wrap:balance;margin:0}
+h1{font-size:clamp(40px,7vw,96px);font-weight:200;letter-spacing:-.02em}
+h2{font-size:clamp(28px,3.4vw,44px);font-weight:200;letter-spacing:-.01em}
+h3{font-size:20px;font-weight:500;line-height:1.3}
+p{margin:0 0 1em;max-width:68ch}
+.k{color:var(--mute);font-size:14px;margin:0 0 14px}
+.lede{font-size:clamp(18px,1.6vw,21px);font-weight:300;line-height:1.5;margin-top:22px;max-width:56ch}
+.sheet{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:clamp(24px,5vw,80px);align-items:end}
+.tb{margin:0;border:1px solid var(--ink);font-size:14.5px}
+.tb div{display:grid;grid-template-columns:7.5em minmax(0,1fr);border-top:1px solid var(--line)}
+.tb div:first-child{border-top:0}
+.tb dt{color:var(--mute);padding:9px 12px;border-right:1px solid var(--line)}
+.tb dd{margin:0;padding:9px 12px}
+.sec{display:grid;grid-template-columns:minmax(0,220px) minmax(0,1fr);gap:clamp(16px,4vw,64px);padding-block:clamp(26px,3.4vw,44px);border-top:1px solid var(--line)}
+.sec>h3{font-weight:400;color:var(--mute);font-size:16px}
+.sec ul{margin:0 0 1em;padding-left:1.1em;max-width:68ch}.sec li{margin-bottom:.45em}
+.big{font-size:clamp(20px,2vw,25px);font-weight:300;line-height:1.45;max-width:46ch}
+.plate{background:var(--plate);border:1px solid var(--line);padding:clamp(16px,3vw,36px)}
+.cap{max-width:none;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;color:var(--mute);font-size:14px;margin-top:12px}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));border-top:1px solid var(--ink)}
+.stats div{padding:18px 18px 18px 0;border-bottom:1px solid var(--line)}
+.stats b{display:block;font-weight:200;font-size:clamp(34px,4vw,52px);line-height:1.05;white-space:nowrap}
+.stats span{color:var(--mute);font-size:14px}
+.ev{list-style:none;margin:0;padding:0;border-top:1px solid var(--ink);max-width:none!important}
+.ev li{margin:0!important}
+.ev a{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:16px;padding:14px 2px;border-bottom:1px solid var(--line);text-decoration:none;min-height:48px;align-items:center}
+.ev a:hover{background:var(--accs)}
+.ev small{display:block;color:var(--mute);font-size:14px}
+.ev em{font-style:normal;color:var(--acc);white-space:nowrap}
+.flow{display:flex;flex-wrap:wrap;gap:14px 34px;list-style:none;margin:0;padding:0}
+.flow li{position:relative;border:1px solid var(--ink);background:var(--bg);padding:10px 14px;font-size:15px;line-height:1.3;max-width:200px}
+.flow li small{display:block;color:var(--mute);font-size:13px;margin-top:3px}
+.flow li:not(:last-child)::after{content:"";position:absolute;right:-27px;top:50%;width:20px;border-top:1px solid var(--ink)}
+.flow li:not(:last-child)::before{content:"";position:absolute;right:-28px;top:calc(50% - 4px);border:4px solid transparent;border-left:6px solid var(--ink);border-right:0}
+.scope{border:1.5px dashed var(--acc);padding:30px 18px 18px;margin-top:26px;position:relative}
+.scope>span{position:absolute;top:-11px;left:14px;background:var(--plate);padding:0 8px;color:var(--acc);font-size:14px}
+.prods{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.prods span{border:1px solid var(--acc);color:var(--acc);padding:4px 10px;font-size:14px}
+.bars{display:grid;gap:14px}
+.brow{display:grid;grid-template-columns:minmax(0,200px) minmax(0,1fr) 92px;gap:14px;align-items:center;font-size:15px}
+.track{height:26px;background:var(--bg);border:1px solid var(--line)}
+.track i{display:block;height:100%;background:var(--ink)}
+.track i.a{background:var(--acc)}
+.brow b{font-weight:400;text-align:right;white-space:nowrap}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th{font-weight:400;color:var(--mute);text-align:left;padding:10px 12px 10px 0;border-bottom:1px solid var(--ink)}
+td{padding:12px 12px 12px 0;border-bottom:1px solid var(--line);vertical-align:top}
+td.n,th.n{text-align:right;white-space:nowrap}
+.shots{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:16px}
+.shots img{width:100%;display:block;border:1px solid var(--line);background:#fff}
+.exs{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,220px),1fr));gap:16px}
+.exs a{display:block;text-decoration:none}
+.exs img{width:100%;display:block;border:1px solid var(--line);background:#fff}
+.exs a:hover img{border-color:var(--acc)}
+.exs span{display:block;color:var(--mute);font-size:13.5px;margin-top:6px}
+.fun{display:grid;gap:8px;justify-items:center}
+.fun div{width:var(--w);border:1px solid var(--ink);background:var(--bg);padding:10px 16px;display:flex;gap:14px;align-items:baseline;justify-content:space-between;flex-wrap:wrap}
+.fun div.a{border-color:var(--acc);box-shadow:inset 3px 0 0 var(--acc)}
+.fun b{font-weight:500;white-space:nowrap}.fun span{color:var(--mute);font-size:14px}
+@media(max-width:700px){.fun div{width:100%}}
+.poster{width:100%;display:block;border:1px solid var(--line)}
+.hero h1{font-size:clamp(52px,10vw,150px);letter-spacing:-.035em}
+.elev{aspect-ratio:1200/530;min-height:0;margin-top:clamp(20px,3vw,40px)}
+.elev svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.elev .tag{cursor:pointer}
+.elev .tag:hover text,.elev .tag:focus text{fill:var(--acc)}
+.legend{display:none}
+.idx td:first-child{width:38%}
+.three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(18px,3vw,48px)}
+.three p{font-size:16px}
+.three h3{margin-bottom:10px}
+.tl{display:grid;grid-template-columns:minmax(0,170px) minmax(0,1fr);border-top:1px solid var(--ink)}
+.tl>*{padding:16px 16px 16px 0;border-bottom:1px solid var(--line)}
+.tl time{color:var(--mute);font-size:14.5px;white-space:nowrap}
+.tl p{margin:4px 0 0;color:var(--mute);font-size:15.5px}
+.pn{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;padding-top:22px;border-top:1px solid var(--ink)}
+.pn a{text-decoration:none;min-height:44px;display:flex;flex-direction:column;justify-content:center}
+.pn small{color:var(--mute);font-size:13px}
+footer{color:var(--mute);font-size:14px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips span{border:1px solid var(--line);padding:5px 11px;font-size:14px}
+strong{font-weight:500}
+@media(max-width:900px){.sheet{grid-template-columns:minmax(0,1fr);align-items:start}.three{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:700px){
+ .elev text.lbl{display:none}.legend{display:block}
+ .sec{grid-template-columns:minmax(0,1fr);gap:8px}
+ .brow{grid-template-columns:minmax(0,1fr) 80px}.brow .track{grid-column:1/-1;grid-row:2}
+ .tl{grid-template-columns:minmax(0,1fr)}.tl time{padding-bottom:0;border-bottom:0}
+ .bar{flex-wrap:wrap;gap:4px}nav{margin-left:-10px;width:calc(100% + 10px)}
+ .flow li{max-width:none}
+}
+@media(max-width:600px){table{font-size:13.5px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:7.5em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7em;margin-inline-start:-7.5em;color:var(--mute);white-space:normal}.stack td:empty{display:none}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<header><div class="bar">
+ <a class="name" href="#home">Carol Hashem</a>
+ <nav aria-label="Portfolio sections">
+  <a href="#home">Home</a><a href="#fyp">Final year project</a><a href="#internship">Internship</a><a href="#projects">Projects</a><a href="#highlights">Highlights</a><a href="#reflection">Reflection</a>
+ </nav>
+</div></header>
+
+<main>
+<!-- ============ HOME ============ -->
+<section class="view" data-view="home">
+ <div class="band"><div class="wrap hero">
+  <p class="k">Chemical engineering portfolio · American University of Beirut · 2022–2027</p>
+  <h1>Carol Hashem</h1>
+  <p class="lede">I am a chemical engineering student building toward technical sales and management in materials and petrochemicals. My grounding is technical on purpose: you cannot sell, price or manage what you do not understand. This portfolio follows seven pieces of work, from a lab bench to a refinery flowsheet, and what each one taught me about making good decisions with imperfect data and explaining them to the people who act on them.</p>
+  <div class="fig elev" role="img" aria-label="Line drawing of a small plant: a house under the sun, a nanoparticle mixer, a catalytic cracking unit with its fractionator, a controlled tank, and the sea with oil droplets and microbes. Each unit links to one project.">
+   <svg viewBox="0 0 1200 530" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" font-family="Inter Tight, sans-serif">
+    <defs>
+     <marker id="ar" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L8 4L0 8z" fill="currentColor" stroke="none"/></marker>
+     <pattern id="hatch" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="7" stroke="var(--line)" stroke-width="2"/></pattern>
+    </defs>
+    <rect x="0" y="460" width="1200" height="14" fill="url(#hatch)" stroke="none"/>
+    <line x1="0" y1="460" x2="1200" y2="460"/>
+    <!-- house -->
+    <circle cx="205" cy="92" r="24"/>
+    <g stroke-width="1"><line x1="205" y1="56" x2="205" y2="48"/><line x1="241" y1="92" x2="249" y2="92"/><line x1="169" y1="92" x2="161" y2="92"/><line x1="230" y1="67" x2="236" y2="61"/><line x1="180" y1="67" x2="174" y2="61"/><line x1="230" y1="117" x2="236" y2="123"/></g>
+    <line x1="188" y1="120" x2="140" y2="262" stroke="var(--acc)" stroke-width="1.1" marker-end="url(#ar)"/>
+    <rect x="52" y="288" width="196" height="9"/>
+    <rect x="62" y="297" width="176" height="163"/>
+    <line x1="62" y1="378" x2="238" y2="378" stroke-width=".8"/>
+    <rect x="84" y="318" width="34" height="42"/><rect x="182" y="318" width="34" height="42"/>
+    <rect x="84" y="400" width="34" height="42"/><rect x="134" y="404" width="32" height="56"/><rect x="182" y="400" width="34" height="42"/>
+    <!-- mixer -->
+    <line x1="360" y1="250" x2="360" y2="330"/><line x1="306" y1="282" x2="351" y2="330"/><line x1="414" y1="282" x2="369" y2="330"/>
+    <circle cx="360" cy="246" r="4"/><circle cx="303" cy="279" r="4"/><circle cx="417" cy="279" r="4"/>
+    <rect x="344" y="330" width="32" height="34"/>
+    <line x1="360" y1="364" x2="360" y2="392"/>
+    <path d="M334 392h52v60q0 8-8 8h-36q-8 0-8-8z"/>
+    <line x1="334" y1="412" x2="386" y2="412" stroke-width=".8"/>
+    <g fill="var(--acc)" stroke="none"><circle cx="348" cy="428" r="3.4"/><circle cx="362" cy="440" r="3.4"/><circle cx="374" cy="424" r="3.4"/><circle cx="352" cy="448" r="3.4"/><circle cx="371" cy="451" r="3.4"/><circle cx="360" cy="422" r="2.4"/></g>
+    <!-- FCC -->
+    <path d="M490 200V128q0-22 40-22t40 22v72z"/>
+    <line x1="520" y1="200" x2="520" y2="440"/><line x1="530" y1="200" x2="530" y2="440"/>
+    <path d="M600 410V250q0-22 45-22t45 22v160z"/>
+    <line x1="612" y1="410" x2="612" y2="460"/><line x1="678" y1="410" x2="678" y2="460"/>
+    <path d="M560 200L560 214L606 242"/>
+    <path d="M630 410V444H530"/>
+    <path d="M430 436H520" stroke="var(--acc)" marker-end="url(#ar)"/>
+    <path d="M530 106V74H742V96" stroke="var(--acc)" marker-end="url(#ar)"/>
+    <rect x="720" y="96" width="44" height="364"/>
+    <g stroke-width=".8"><line x1="720" y1="140" x2="752" y2="140"/><line x1="732" y1="176" x2="764" y2="176"/><line x1="720" y1="212" x2="752" y2="212"/><line x1="732" y1="248" x2="764" y2="248"/><line x1="720" y1="284" x2="752" y2="284"/><line x1="732" y1="320" x2="764" y2="320"/><line x1="720" y1="356" x2="752" y2="356"/><line x1="732" y1="392" x2="764" y2="392"/></g>
+    <path d="M764 118H808" marker-end="url(#ar)"/><path d="M764 230H808" marker-end="url(#ar)"/><path d="M764 340H808" marker-end="url(#ar)"/>
+    <g fill="currentColor" stroke="none" font-size="13"><text x="814" y="122">LPG</text><text x="814" y="234">Naphtha</text><text x="814" y="344">LCO</text><text x="436" y="428">Pyrolysis oil</text></g>
+    <!-- tank -->
+    <path d="M876 266H948V300"/>
+    <path d="M896 258L912 274V258L896 274Z"/>
+    <rect x="904" y="300" width="88" height="160" rx="6"/>
+    <rect x="905" y="360" width="86" height="99" fill="var(--accs)" stroke="none"/>
+    <line x1="904" y1="360" x2="992" y2="360" stroke="var(--acc)"/>
+    <circle cx="1028" cy="352" r="17"/>
+    <text x="1028" y="357" fill="currentColor" stroke="none" font-size="13" text-anchor="middle">LC</text>
+    <path d="M992 352H1011" stroke-width="1"/>
+    <path d="M1028 335V244H904V258" stroke-dasharray="4 4" stroke="var(--acc)"/>
+    <!-- sea -->
+    <path d="M1058 430q14-10 28 0t28 0t28 0t28 0t28 0"/>
+    <path d="M1058 446q14-8 28 0t28 0t28 0t28 0t28 0" stroke-width=".9"/>
+    <g fill="currentColor" stroke="none"><ellipse cx="1092" cy="424" rx="16" ry="4"/><ellipse cx="1150" cy="425" rx="10" ry="3"/><circle cx="1110" cy="454" r="2.6"/><circle cx="1134" cy="452" r="2"/></g>
+    <g stroke="var(--acc)"><circle cx="1104" cy="456" r="4.2"/><circle cx="1124" cy="451" r="3.6"/><circle cx="1144" cy="456" r="4.2"/></g>
+    <g stroke-width=".8"><line x1="40" y1="522" x2="1170" y2="522"/><line x1="40" y1="515" x2="40" y2="529"/><line x1="1170" y1="515" x2="1170" y2="529"/></g>
+    <g fill="currentColor" stroke="none" font-size="15" text-anchor="middle">
+     <a class="tag" href="#roof-reflect"><text class="lbl" x="150" y="494" font-weight="500">Roof-Reflect</text><text class="lbl" x="150" y="512" fill="var(--mute)">Product design</text></a>
+     <a class="tag" href="#internship"><text class="lbl" x="360" y="494" font-weight="500">Polymer nanoparticles</text><text class="lbl" x="360" y="512" fill="var(--mute)">Internship</text></a>
+     <a class="tag" href="#fyp"><text class="lbl" x="628" y="494" font-weight="500">Diaper pyrolysis oil to fuel</text><text class="lbl" x="628" y="512" fill="var(--mute)">Final year project</text></a>
+     <a class="tag" href="#process-control"><text class="lbl" x="930" y="494" font-weight="500">Tank control</text><text class="lbl" x="930" y="512" fill="var(--mute)">Process control</text></a>
+     <a class="tag" href="#bioremediation"><text class="lbl" x="1110" y="494" font-weight="500">Oil-spill cleanup</text><text class="lbl" x="1110" y="512" fill="var(--mute)">Bioprocess review</text></a>
+    </g>
+   </svg>
+  </div>
+  <p class="cap"><span>Elevation: my experiences drawn as one plant. Select a unit to open its sheet.</span><span>Not to scale</span></p>
+  <ul class="ev legend" aria-label="Sheets">
+   <li><a href="#roof-reflect"><span>Roof-Reflect<small>Product design</small></span><em>Open</em></a></li>
+   <li><a href="#internship"><span>Polymer nanoparticles<small>Internship</small></span><em>Open</em></a></li>
+   <li><a href="#fyp"><span>Diaper pyrolysis oil to fuel<small>Final year project</small></span><em>Open</em></a></li>
+   <li><a href="#process-control"><span>Tank control<small>Process control</small></span><em>Open</em></a></li>
+   <li><a href="#bioremediation"><span>Oil-spill cleanup<small>Bioprocess review</small></span><em>Open</em></a></li>
+  </ul>
+ </div></div>
+
+ <div class="band" style="padding-top:0"><div class="wrap">
+  <div class="three" style="border-top:1px solid var(--ink);padding-top:28px">
+   <div><h3>Who I am</h3><p>A final-year chemical engineering student at AUB, on the Dean's Honor List twice, and a volunteer teaching assistant for first- and second-year students. Outside class I help run AIChE, at AUB and across the Middle East.</p></div>
+   <div><h3>What I have learned</h3><p>That one number is rarely enough to make a decision. A particle size, a brand-new product's performance or a single tuning rule can all look good alone. The right answer comes from repeats, worst cases and comparing options on the same basis.</p></div>
+   <div><h3>Where I am heading</h3><p>Toward technical sales and management: roles where an engineer translates what a product or process can do into value for a customer, and leads the teams and decisions around it. My technical work is the foundation, and my AIChE leadership is where I have practised the rest.</p></div>
+  </div>
+ </div></div>
+
+ <div class="band" style="padding-top:0"><div class="wrap">
+  <h2 style="margin-bottom:22px">Index of sheets</h2>
+  <table class="idx stack">
+   <thead><tr><th>Sheet</th><th>Type</th><th>Course</th><th class="n">Year</th></tr></thead>
+   <tbody>
+    <tr><td><a href="#fyp">Waste diaper pyrolysis oil to liquid fuels</a></td><td>Final year project</td><td>CHEN 501</td><td class="n">2026–27</td></tr>
+    <tr><td><a href="#internship">Polymer nanoparticle formulation</a></td><td>Internship</td><td>CHEN 500</td><td class="n">2026</td></tr>
+    <tr><td><a href="#roof-reflect">Roof-Reflect cooling product</a></td><td>Project</td><td>CHEN 571</td><td class="n">2026</td></tr>
+    <tr><td><a href="#bioremediation">Bioremediation of marine oil spills</a></td><td>Project</td><td>CHEN 541</td><td class="n">2026</td></tr>
+    <tr><td><a href="#process-control">Modelling and tuning a level and flow loop</a></td><td>Project</td><td>CHEN 451</td><td class="n">2025–26</td></tr>
+    <tr><td><a href="#urea-phosphate">Urea phosphate production</a></td><td>Project</td><td>CHEN 312</td><td class="n">2025</td></tr>
+    <tr><td><a href="#litani-water">Litani River water in times of crisis</a></td><td>Project</td><td>IBDAA</td><td class="n">2025</td></tr>
+    <tr><td><a href="#highlights">Leadership, teaching and honours</a></td><td>Highlights</td><td>–</td><td class="n">2022–27</td></tr>
+   </tbody>
+  </table>
+ </div></div>
+</section>
+
+<!-- ============ FYP ============ -->
+<section class="view" data-view="fyp">
+ <div class="band"><div class="wrap sheet">
+  <div><p class="k">Final year project</p><h1>Waste diapers to liquid fuels</h1>
+  <p class="lede">The design of a refining process that turns pyrolysis oil, made from the plastics in used diapers, into fuels for the Lebanese market.</p></div>
+  <dl class="tb">
+   <div><dt>Course</dt><dd>CHEN 501, Final Year Project</dd></div>
+   <div><dt>Team</dt><dd>Team 4: Carol Hashem, Karim Hussein Almaarouf Bil Safadi, Lynn Al Asmar, Mark Barbour, Wadih Mufarrij</dd></div>
+   <div><dt>Advisor</dt><dd>Dr. Rima Manneh</dd></div>
+   <div><dt>Tools</dt><dd>Aspen Plus</dd></div>
+   <div><dt>Status</dt><dd>Feasibility report submitted; simulation in progress</dd></div>
+  </dl>
+ </div></div>
+
+ <div class="band" style="padding-top:0"><div class="wrap">
+  <div class="plate">
+   <ol class="flow" aria-label="Upstream route">
+    <li>Used diapers<small>about 3.6% of Beirut-area solid waste</small></li>
+    <li>Thermal pressure hydrolysis<small>separates cellulose, SAP and plastics</small></li>
+    <li>PP/PE fraction</li>
+    <li>Pyrolysis<small>plastics to pyrolysis oil</small></li>
+   </ol>
+   <div class="scope"><span>Aspen Plus simulation scope</span>
+    <ol class="flow" aria-label="Refining train">
+     <li>Pyrolysis oil feed<small>feed definition and storage</small></li>
+     <li>Conditioning and dechlorination</li>
+     <li>FCC reactor and regenerator<small>kinetic model</small></li>
+     <li>Main fractionator</li>
+     <li>Gas concentration, treating, blending</li>
+    </ol>
+    <div class="prods"><span>LPG</span><span>Naphtha / gasoline-range liquid</span><span>Light cycle oil</span><span>Fuel gas</span></div>
+   </div>
+  </div>
+  <p class="cap"><span>Fig. 1. Proposed process route. The simulation starts from pyrolysis oil as the feedstock.</span><span>Team 4, 2026</span></p>
+ </div></div>
+
+ <div class="band" style="padding-top:0"><div class="wrap">
+  <div class="sec"><h3>The problem</h3><div>
+   <p>Lebanon relies on landfills, open dumping and open burning for much of its municipal waste, and almost all of its fuel is imported. Disposable diapers are a hard waste stream, but their polypropylene and polyethylene can be pyrolysed into an oil. Our project asks whether that oil can be refined into fuels worth selling locally, and whether the benefit justifies the investment.</p>
+  </div></div>
+  <div class="sec"><h3>What we did</h3><div>
+   <ul>
+    <li>Reviewed the products (LPG, naphtha, light cycle oil and fuel gas) and their local and international markets.</li>
+    <li>Compared four refining routes: fractionation, steam reforming, hydroprocessing and fluid catalytic cracking (FCC).</li>
+    <li>Selected FCC because it cracks heavy hydrocarbons into lighter, more valuable products without an outside hydrogen supply, and because published kinetic data lets us model the reactor properly in Aspen Plus.</li>
+    <li>Removed the planned vacuum gas oil (VGO) co-feed, which is hard to source in Lebanon, so the process runs on pyrolysis oil alone.</li>
+    <li>Defined the refining train and the realistic constraints, along with the environmental and safety issues: chlorine and other contaminants in the feed, emissions and energy use, waste handling and process safety.</li>
+   </ul>
+  </div></div>
+  <div class="sec"><h3>What comes next</h3><div>
+   <p>Building and optimizing the FCC simulation with reaction kinetics, then a HAZOP and safety analysis, an environmental and societal impact assessment, and an economic study for the Lebanese market.</p>
+  </div></div>
+  <div class="sec"><h3>Reflection</h3><div>
+   <p class="big">The most useful thing this project has taught me so far is how to scope a design honestly.</p>
+   <p>We first planned to recover the plastics mechanically and sell recycled pellets. During the semester the project changed to pyrolysis followed by FCC refining. Part of the reason was that the course requires at least one reactor with real kinetics in a credible simulation. A design is only as good as what you can model and defend, so the choice of technology depended on evidence and data, not only on which idea sounded best.</p>
+   <p>We made a similar call on the feed. The standard approach blends pyrolysis oil with vacuum gas oil before cracking, but VGO is not easy to get in Lebanon. We dropped it and designed around pyrolysis oil alone. A process has to work with the supply chain of the place where it will be built.</p>
+   <p>Process design courses gave me the tools: product and market analysis, technology screening, and material and energy balances. Working with four teammates and an advisor who expects formal, carefully cited writing taught me the rest: how to divide a large report, keep one consistent voice, and defend each choice with a source.</p>
+   <p>The project also made me think about who the plant would serve: municipalities short of landfill space, a country paying for imported fuel, and communities living near open burning sites.</p>
+  </div></div>
+  <div class="sec"><h3>Evidence</h3><div><p style="color:var(--mute);font-size:15px">Selected pages from the feasibility report. The full report is not published.</p><div class="exs">
+   <a href="img/ex-fyp-1.jpg" target="_blank" rel="noopener"><img src="img/ex-fyp-1.jpg" alt="Introduction and overview" loading="lazy"><span>Introduction and overview</span></a>
+   <a href="img/ex-fyp-2.jpg" target="_blank" rel="noopener"><img src="img/ex-fyp-2.jpg" alt="Screening of refining technologies" loading="lazy"><span>Screening of refining technologies</span></a>
+  </div></div></div>
+  <nav class="pn" aria-label="Sheet navigation"><a href="#home"><small>Previous</small>Home</a><a href="#internship" style="text-align:right"><small>Next</small>Internship</a></nav>
+ </div></div>
+</section>
+
+<!-- ============ INTERNSHIP ============ -->
+<section class="view" data-view="internship">
+ <div class="band"><div class="wrap sheet">
+  <div><p class="k">Internship</p><h1>Drug-loaded polymer nanoparticles</h1>
+  <p class="lede">Eight weeks in a research lab making polymer nanoparticles by flash nanoprecipitation and learning to judge which formulations stay stable.</p></div>
+  <dl class="tb">
+   <div><dt>Course</dt><dd>CHEN 500, Approved Experience</dd></div>
+   <div><dt>Where</dt><dd>American University of Beirut, research lab</dd></div>
+   <div><dt>Supervisor</dt><dd>Dr. Walid Saad</dd></div>
+   <div><dt>Dates</dt><dd>23 June – 18 August 2026</dd></div>
+   <div><dt>Methods</dt><dd>Flash nanoprecipitation, DLS, diafiltration, cell culture</dd></div>
+  </dl>
+ </div></div>
+
+ <div class="band" style="padding-top:0"><div class="wrap">
+  <div class="plate">
+   <ol class="flow" aria-label="Workflow">
+    <li>Organic stream<small>block copolymer and a hydrophobic compound in THF</small></li>
+    <li>Turbulent mixing<small>against aqueous streams</small></li>
+    <li>Self-assembly<small>hydrophobic core, PEO shell</small></li>
+    <li>DLS stability screen<small>several time points, two storage conditions</small></li>
+    <li>Solvent removal<small>syringe-filter diafiltration</small></li>
+    <li>In-vitro preparation<small>with a partner lab</small></li>
+   </ol>
+  </div>
+  <p class="cap"><span>Fig. 2. The workflow I worked within, from formulation to biological testing.</span><span>Methods only. The research data belongs to an ongoing graduate project.</span></p>
+
+  <div class="stats" style="margin-top:24px">
+   <div><b>8</b><span>weeks in the lab</span></div>
+   <div><b>2</b><span>storage conditions compared</span></div>
+   <div><b>3</b><span>runs per study for reproducibility</span></div>
+   <div><b>2</b><span>labs coordinated</span></div>
+  </div>
+
+  <div class="sec" style="margin-top:20px"><h3>What I did</h3><div>
+   <ul>
+    <li>Prepared the organic and aqueous streams and ran the flash nanoprecipitation steps.</li>
+    <li>Measured particle size and PDI by DLS at several time points after formulation, at room temperature and refrigerated. I organized the data by formulation, time, storage and repeat, and re-ran any reading that looked wrong.</li>
+    <li>Removed THF myself with a syringe-filter diafiltration method so the samples could be used in biological tests.</li>
+    <li>Helped prepare selected samples for in-vitro testing with a second lab, and practised sterile cell culture myself.</li>
+   </ul>
+  </div></div>
+  <div class="sec"><h3>Result</h3><div>
+   <p>The screen separated the formulations clearly. A few combined a reasonable size, a low PDI and consistency over time, while others grew, broadened or aggregated, often only after storage. My work helped narrow down which candidates were worth carrying into solvent removal and biological testing. I treat this as an initial screen: final selection belongs to the graduate researcher's ongoing project and depends on data I did not have when the internship ended.</p>
+  </div></div>
+  <div class="sec"><h3>Coursework in practice</h3><div>
+   <p><strong>Fluid mechanics and mixing.</strong> Flash nanoprecipitation is a mixing problem: how fast the streams combine decides the particle population.</p>
+   <p><strong>Thermodynamics and mass transfer.</strong> The solvent switch from THF to water drives supersaturation, which explains why changing the concentration or the compound changed nucleation and growth.</p>
+   <p><strong>Polymers and colloids.</strong> Steric stabilization by the PEO shell explained why some compounds held and others aggregated.</p>
+   <p><strong>Separations.</strong> Diafiltration meant thinking about selectivity, fouling and whether the process itself changes the product.</p>
+  </div></div>
+  <div class="sec"><h3>Reflection</h3><div>
+   <p class="big">A single DLS number is not enough to judge a formulation. The distribution, the repeats and how a sample behaves in storage all matter.</p>
+   <p>My biggest challenge was telling real instability apart from measurement noise. Dust, bubbles or a few large particles can dominate an intensity-based signal. I learned to check the PDI, the distribution shape and how the sample looked before trusting or rejecting a value, and our group moved to three runs per study.</p>
+   <p>I started by watching and assisting, and by the end I was running most of the workflow myself. I also learned that independence does not mean working alone: unexpected results and anything safety-related should be raised with the team, not quietly worked around. Working beside a graduate researcher, reporting to my supervisor and handing samples to a biology lab showed me how much good research depends on labelling, records and clear communication between groups.</p>
+   <p>Research is not linear. That made me more interested in how decisions at formulation scale carry through to scale-up and quality control.</p>
+  </div></div>
+  <nav class="pn" aria-label="Sheet navigation"><a href="#fyp"><small>Previous</small>Final year project</a><a href="#projects" style="text-align:right"><small>Next</small>Projects</a></nav>
+ </div></div>
+</section>
+
+<!-- ============ PROJECTS INDEX ============ -->
+<section class="view" data-view="projects">
+ <div class="band"><div class="wrap">
+  <p class="k">Projects</p><h1>Five projects, many scales</h1>
+  <p class="lede">From a beaker of crystals to a river basin: a product for one rooftop, a control loop on one tank, a fertilizer made by hand, a river under stress, and a review of how the ocean cleans itself. Each one asked a different question of the same engineering basics.</p>
+ </div></div>
+ <div class="band" style="padding-top:0"><div class="wrap">
+  <ul class="ev" style="font-size:clamp(20px,2.2vw,28px);font-weight:300">
+   <li><a href="#roof-reflect"><span>Roof-Reflect<small>CHEN 571 Chemical Product Design · Team of three · Fall 2026</small></span><em>Open</em></a></li>
+   <li><a href="#bioremediation"><span>Bioremediation of marine oil spills<small>CHEN 541 Bioprocess Engineering · With Wadih Mufarrij · Spring 2026</small></span><em>Open</em></a></li>
+   <li><a href="#process-control"><span>Modelling and tuning a level and flow loop<small>CHEN 451 Process Control · LOOP-PRO and MATLAB</small></span><em>Open</em></a></li>
+   <li><a href="#urea-phosphate"><span>Urea phosphate production<small>CHEN 312 Separation Processes · With Wadih Mufarrij · Spring 2025</small></span><em>Open</em></a></li>
+   <li><a href="#litani-water"><span>Water in times of crisis: the Litani River<small>IBDAA 2025 · Research poster and product concept</small></span><em>Open</em></a></li>
+  </ul>
+  <div class="sec" style="margin-top:28px"><h3>Also on my record</h3><div>
+   <p><strong>Sustainable carbon capture</strong> (Vertically Integrated Project, Sep–Dec 2025). I contributed to research on carbon capture and utilization, focused on biomass-based routes.</p>
+  </div></div>
+ </div></div>
+</section>
+
+<!-- ============ ROOF-REFLECT ============ -->
+<section class="view" data-view="roof-reflect">
+ <div class="band"><div class="wrap sheet">
+  <div><p class="k">Project · Chemical product design</p><h1>Roof-Reflect</h1>
+  <p class="lede">A cooling product for top-floor homes in Lebanon, taken from customer interviews through specifications, idea screening, selection and a costed manufacturing plan.</p></div>
+  <dl class="tb">
+   <div><dt>Course</dt><dd>CHEN 571, Chemical Product Design</dd></div>
+   <div><dt>Instructor</dt><dd>Prof. Walid Saad</dd></div>
+   <div><dt>Team</dt><dd>Team 13: Shadi Haidar, Sara Malaeb, Carol Hashem</dd></div>
+   <div><dt>Submitted</dt><dd>26 November 2026</dd></div>
+   <div><dt>Method</dt><dd>Needs, ideas, selection, manufacture</dd></div>
+  </dl>
+ </div></div>
+
+ <div class="band" style="padding-top:0"><div class="wrap">
+  <div class="plate">
+   <div class="fun" role="img" aria-label="Product development funnel: need finding, specification, ideation, sorting, screening, selection, manufacture">
+    <div style="--w:100%"><b>Need finding</b><span>5 stakeholder interviews · 10 needs ranked · 4 essential</span></div>
+    <div style="--w:92%"><b>Specification</b><span>each need turned into a measurable, benchmarked target</span></div>
+    <div style="--w:84%"><b>Ideation</b><span>25 ideas, brainstormed by heat-transfer mechanism</span></div>
+    <div style="--w:72%"><b>Sorting</b><span>13 kept after merging and removing impractical ideas</span></div>
+    <div style="--w:60%"><b>Screening</b><span>weighted matrix + 6-scenario sensitivity → 3 contenders</span></div>
+    <div style="--w:48%" class="a"><b>Selection</b><span>heat-transfer model → 1 product</span></div>
+    <div style="--w:48%"><b>Manufacture</b><span>process, IP and economics</span></div>
+   </div>
+  </div>
+  <p class="cap"><span>Fig. 3. Our development approach, narrowing from needs to one product.</span><span>Product details are kept private</span></p>
+
+  <div class="stats" style="margin-top:24px">
+   <div><b>5</b><span>stakeholders interviewed</span></div>
+   <div><b>10</b><span>needs ranked, 4 essential</span></div>
+   <div><b>25</b><span>ideas generated and screened</span></div>
+   <div><b>6</b><span>weighting scenarios tested</span></div>
+  </div>
+
+  <div class="sec" style="margin-top:20px"><h3>The process</h3><div>
+   <ul>
+    <li><strong>Needs.</strong> We interviewed building experts, a homeowner and residents of hot apartments, then scored and ranked ten needs. Four were essential: comfort by day and night, low cooling bills, low upfront cost with fast payback, and durability.</li>
+    <li><strong>Specifications.</strong> We turned each need into a measurable target, benchmarked against standards and published cases.</li>
+    <li><strong>Ideas.</strong> We brainstormed by heat-transfer mechanism, screened the ideas with a weighted matrix, and ran a sensitivity analysis to check that the ranking held.</li>
+    <li><strong>Selection and manufacture.</strong> We compared the leading ideas with a heat-transfer model, then designed the formulation, manufacturing process, intellectual property position and a ten-year economic analysis for the chosen product.</li>
+   </ul>
+  </div></div>
+  <div class="sec"><h3>Reflection</h3><div>
+   <p class="big">A specification only means something if it still holds at the end of the product's life.</p>
+   <p>Our first comfort target assumed the performance of a brand-new product. Once we accounted for ageing under sun and dust, the achievable benefit dropped by more than half, so we revised the target and tied comfort to durability. The sensitivity analysis on our screening weights followed the same logic. Before trusting a ranking, we checked whether it survived different assumptions.</p>
+   <p>The interviews gave us perspectives a model never would. One resident still felt heat radiating from the walls at night. A sustainability manager called upfront cost the biggest barrier. An architect warned that some solutions create glare and heat the street. Two interviewees were relatives of team members, and we disclosed it.</p>
+   <p>This was also the most commercial project I have done. It started from what customers would pay for and ended with pricing, payback and market share, which is the kind of work I want to do in technical sales.</p>
+  </div></div>
+  <nav class="pn" aria-label="Sheet navigation"><a href="#projects"><small>Previous</small>Projects</a><a href="#bioremediation" style="text-align:right"><small>Next</small>Bioremediation</a></nav>
+ </div></div>
+</section>
+
+<!-- ============ BIOREMEDIATION ============ -->
+<section class="view" data-view="bioremediation">
+ <div class="band"><div class="wrap sheet">
+  <div><p class="k">Project · Bioprocess engineering</p><h1>Bioremediation of marine oil spills</h1>
+  <p class="lede">A literature review of how microbes break down petroleum hydrocarbons, and how bioremediation compares with conventional cleanup.</p></div>
+  <dl class="tb">
+   <div><dt>Course</dt><dd>CHEN 541, Bioprocess Engineering</dd></div>
+   <div><dt>Authors</dt><dd>Wadih Mufarrij, Carol Hashem</dd></div>
+   <div><dt>Date</dt><dd>6 April 2026</dd></div>
+   <div><dt>Type</dt><dd>Review: mechanisms, impacts, case studies</dd></div>
+  </dl>
+ </div></div>
+
+ <div class="band" style="padding-top:0"><div class="wrap">
+  <div class="plate">
+   <h3 style="font-weight:400;margin-bottom:14px">Response methods compared</h3>
+   <table class="stack">
+    <thead><tr><th>Method</th><th>How it works</th><th>Strength</th><th>Limit</th></tr></thead>
+    <tbody>
+     <tr><td>Skimming and containment</td><td>Removes oil from the surface mechanically</td><td>Immediate; the first line of response</td><td>Recovers only a small fraction, worse in rough seas</td></tr>
+     <tr><td>Chemical dispersants</td><td>Break slicks into fine droplets</td><td>Fast; protects shorelines</td><td>Moves toxic hydrocarbons into the water column</td></tr>
+     <tr><td>Biostimulation</td><td>Adds nutrients to native microbes</td><td>Low cost, environmentally compatible</td><td>Limited by temperature, oxygen and uneven nutrients</td></tr>
+     <tr><td>Bioaugmentation</td><td>Introduces specialist degraders</td><td>Targets specific hydrocarbons</td><td>Introduced strains may not survive</td></tr>
+     <tr><td>Nanofiber immobilization</td><td>Fixes microbes on porous nanofibers</td><td>More stable, more active cultures</td><td>Early stage: cost, scale-up, long-term effects</td></tr>
+    </tbody>
+   </table>
+  </div>
+  <p class="cap"><span>Fig. 4. Comparative analysis of remediation strategies.</span><span>Report section 3</span></p>
+
+  <div class="sec" style="margin-top:28px"><h3>What we covered</h3><div>
+   <ul>
+    <li>Microbial degradation: the genera involved, such as <em>Pseudomonas</em> and <em>Alcanivorax</em>, the genes behind the pathways, and how temperature, oxygen, salinity and nutrients control the rate.</li>
+    <li>The environmental impact of spills, and of the cleanup methods themselves.</li>
+    <li>Two case studies. At Deepwater Horizon only about 16–17% of the oil was recovered. Bilge oil mixtures defeat standard forensic methods for identifying a spill's source.</li>
+    <li>Knowledge gaps and future work, including the long-term toxicity of dispersants and how to scale up emerging methods.</li>
+   </ul>
+  </div></div>
+  <div class="sec"><h3>Reflection</h3><div>
+   <p class="big">Every cleanup method moves the problem somewhere. The useful question is where it goes, and who carries it.</p>
+   <p>Dispersants clean the surface by pushing oil into the water column, where more organisms are exposed. Bioremediation is gentle but slow, and it leaves heavy fractions and intermediate compounds behind. Reviewing these trade-offs made the bioprocess course concrete for me: reaction rates limited by nutrients and oxygen are the same kinetics we studied, only on the scale of an ocean.</p>
+   <p>Writing a review with a partner also taught me to synthesize instead of summarize. That meant reading across sources, noting where they disagreed, and being clear about what is not yet known. It is the same habit I relied on when screening technologies for my final year project.</p>
+  </div></div>
+  <div class="sec"><h3>Evidence</h3><div><p style="color:var(--mute);font-size:15px">Selected pages from the review. The full report is not published.</p><div class="exs">
+   <a href="img/ex-bio-1.jpg" target="_blank" rel="noopener"><img src="img/ex-bio-1.jpg" alt="Abstract" loading="lazy"><span>Abstract</span></a>
+   <a href="img/ex-bio-2.jpg" target="_blank" rel="noopener"><img src="img/ex-bio-2.jpg" alt="Comparative analysis" loading="lazy"><span>Comparative analysis</span></a>
+  </div></div></div>
+  <nav class="pn" aria-label="Sheet navigation"><a href="#roof-reflect"><small>Previous</small>Roof-Reflect</a><a href="#process-control" style="text-align:right"><small>Next</small>Process control</a></nav>
+ </div></div>
+</section>
+
+<!-- ============ PROCESS CONTROL ============ -->
+<section class="view" data-view="process-control">
+ <div class="band"><div class="wrap sheet">
+  <div><p class="k">Project · Process control</p><h1>Modelling and tuning a level and flow loop</h1>
+  <p class="lede">Identifying process models from step tests on a simulated tank, then comparing controller tuning rules against disturbances.</p></div>
+  <dl class="tb">
+   <div><dt>Course</dt><dd>CHEN 451, final project</dd></div>
+   <div><dt>Tools</dt><dd>LOOP-PRO, MATLAB SISO Tool</dd></div>
+   <div><dt>Models</dt><dd>FOPDT and integrating FOPDT</dd></div>
+   <div><dt>Tuning</dt><dd>IMC, Ziegler–Nichols, Cohen–Coon</dd></div>
+  </dl>
+ </div></div>
+
+ <div class="band" style="padding-top:0"><div class="wrap">
+  <div class="plate">
+   <h3 style="font-weight:400;margin-bottom:8px">Fitted response of inlet flow to a step in valve position</h3>
+   <div class="fig" id="fopdt" style="min-height:320px"><svg aria-label="First-order-plus-dead-time step response"></svg></div>
+  </div>
+  <p class="cap"><span>Fig. 5. FOPDT model, K<sub>p</sub> = 0.268, τ<sub>p</sub> = 0.274 min, θ<sub>p</sub> = 0.101 min. Drawn from the fitted parameters.</span><span>Data and findings file</span></p>
+
+  <div class="sec" style="margin-top:28px"><h3>Tuning results</h3><div>
+   <table class="stack">
+    <thead><tr><th>Method</th><th>Basis</th><th class="n">K<sub>c</sub></th><th class="n">τ<sub>I</sub> (min)</th></tr></thead>
+    <tbody>
+     <tr><td>Ziegler–Nichols, P</td><td>K<sub>u</sub> = 18.36, P<sub>u</sub> = 0.357 min from MATLAB</td><td class="n">9.18</td><td class="n">–</td></tr>
+     <tr><td>Ziegler–Nichols, PI</td><td>Ultimate gain and period</td><td class="n">8.26</td><td class="n">0.298</td></tr>
+     <tr><td>Cohen–Coon, P</td><td>FOPDT parameters</td><td class="n">11.37</td><td class="n">–</td></tr>
+     <tr><td>Cohen–Coon, PI</td><td>FOPDT parameters</td><td class="n">9.42</td><td class="n">0.192</td></tr>
+     <tr><td>IMC (P, PI moderate, PI aggressive)</td><td>LOOP-PRO design tools</td><td class="n" colspan="2">tested in loop</td></tr>
+    </tbody>
+   </table>
+  </div></div>
+  <div class="sec"><h3>What I did</h3><div>
+   <ul>
+    <li>Stepped the valve by ±10% and fitted transfer functions for inlet flow, tank level and pressure.</li>
+    <li>Found that tank level behaves as an integrator: a normal FOPDT fit failed, and an integrating FOPDT fit worked. Showed that outlet flow barely affects inlet flow, so no transfer function exists between them.</li>
+    <li>Computed tunings by IMC, Ziegler–Nichols (with the ultimate gain and period from MATLAB) and Cohen–Coon, then tested them in LOOP-PRO against pressure (180 → 270) and outlet-flow (4 → 6) disturbances.</li>
+    <li>Handled units carefully: converting the gain into %/% before applying any correlation.</li>
+   </ul>
+  </div></div>
+  <div class="sec"><h3>Reflection</h3><div>
+   <p class="big">Choosing the model mattered more than choosing the tuning rule.</p>
+   <p>Fitting a level as a self-regulating process gives numbers that look reasonable and a controller that does not work. Recognizing the integrator, and that some variable pairs simply do not interact, was the real engineering. Running several tuning methods side by side showed me that correlations give a starting point, while the disturbance tests decide which one to use.</p>
+   <p>It is the same lesson as my internship: compare options on the same basis, and check results against what the physics should do.</p>
+  </div></div>
+  <div class="sec"><h3>Evidence</h3><div><div class="shots">
+   <figure style="margin:0"><img src="img/c451-fit.jpg" alt="LOOP-PRO screen fitting an FOPDT model to inlet flow data" loading="lazy"><figcaption class="cap">Model fit in LOOP-PRO</figcaption></figure>
+   <figure style="margin:0"><img src="img/c451-imc.jpg" alt="LOOP-PRO screen showing IMC PI tuning and set-point response" loading="lazy"><figcaption class="cap">IMC tuning and set-point response</figcaption></figure>
+  </div></div></div>
+  <nav class="pn" aria-label="Sheet navigation"><a href="#bioremediation"><small>Previous</small>Bioremediation</a><a href="#urea-phosphate" style="text-align:right"><small>Next</small>Urea phosphate</a></nav>
+ </div></div>
+</section>
+
+<!-- ============ UREA PHOSPHATE ============ -->
+<section class="view" data-view="urea-phosphate">
+ <div class="band"><div class="wrap sheet">
+  <div><p class="k">Project · Separation processes</p><h1>Urea phosphate production</h1>
+  <p class="lede">Making a dual-nutrient fertilizer in the lab, from stoichiometry through reaction, crystallization, drying and sizing.</p></div>
+  <dl class="tb">
+   <div><dt>Course</dt><dd>CHEN 312, Separation Processes</dd></div>
+   <div><dt>Authors</dt><dd>Carol Hashem, Wadih Mufarrij</dd></div>
+   <div><dt>Term</dt><dd>Spring 2025</dd></div>
+   <div><dt>Output</dt><dd>Research poster</dd></div>
+  </dl>
+ </div></div>
+
+ <div class="band" style="padding-top:0"><div class="wrap">
+  <div class="plate">
+   <ol class="flow" aria-label="Lab procedure">
+    <li>Stoichiometry<small>1 : 1 urea and H₃PO₄, adjusted for purity</small></li>
+    <li>Mother solution<small>acid in distilled water</small></li>
+    <li>Mixing and dissolution<small>stirred to avoid local heating</small></li>
+    <li>Crystallization<small>cooled undisturbed</small></li>
+    <li>Filtration and drying<small>Buchner funnel, oven at 60 °C</small></li>
+    <li>Crushing and sieving<small>uniform particle size</small></li>
+   </ol>
+   <p style="margin:22px 0 0;font-size:clamp(18px,2vw,24px);font-weight:300">H₃PO₄ + CH₄N₂O → CH₇N₂O₅P</p>
+  </div>
+  <p class="cap"><span>Fig. 6. Procedure, aiming for 100 g of urea phosphate.</span><span>Poster sections 3–4</span></p>
+
+  <div class="stats" style="margin-top:24px">
+   <div><b>91.6%</b><span>percentage yield</span></div>
+   <div><b>8.5%</b><span>nitrogen content of the product</span></div>
+   <div><b>100 g</b><span>theoretical target</span></div>
+  </div>
+
+  <div class="sec" style="margin-top:20px"><h3>What we did</h3><div>
+   <p>We calculated reactant quantities for 100 g of product, then corrected them for the purity of 95% urea and 85% furnace-grade phosphoric acid. We dissolved the urea in a phosphoric acid mother solution, crystallized the product on cooling, filtered it under vacuum, then dried, crushed and sieved it.</p>
+   <p>We traced the losses to weighing and transfer, impure starting materials, product left on the filter paper and incomplete crystallization. Our proposed fixes were purer chemicals, slower cooling, better filtration and vacuum drying instead of oven drying.</p>
+  </div></div>
+  <div class="sec"><h3>Reflection</h3><div>
+   <p class="big">This was the first time a separation I had only seen on paper produced something I could weigh.</p>
+   <p>The gap between theoretical and actual yield became a list of specific causes, and each one pointed to a process change. Supersaturation, cooling rate and solid–liquid separation came back a year later in my internship. There I was again forming particles from solution and removing solvent by filtration, with particle size as the result I cared about.</p>
+  </div></div>
+  <div class="sec"><h3>Evidence</h3><div>
+   <a href="img/urea-poster.jpg" target="_blank" rel="noopener"><img class="poster" src="img/urea-poster.jpg" alt="Urea Phosphate Production research poster" loading="lazy"></a>
+   <p class="cap"><span>The research poster. Select to open full size.</span></p>
+  </div></div>
+  <nav class="pn" aria-label="Sheet navigation"><a href="#process-control"><small>Previous</small>Process control</a><a href="#litani-water" style="text-align:right"><small>Next</small>Litani River water</a></nav>
+ </div></div>
+</section>
+
+<!-- ============ LITANI WATER ============ -->
+<section class="view" data-view="litani-water">
+ <div class="band"><div class="wrap sheet">
+  <div><p class="k">Project · Product development</p><h1>Water in times of crisis</h1>
+  <p class="lede">Phosphorus and phosphate levels in the Litani River's lower basin after the 2024 war, and a proposed algae-based filter to remove them.</p></div>
+  <dl class="tb">
+   <div><dt>Event</dt><dd>IBDAA 2025, American University of Beirut</dd></div>
+   <div><dt>Category</dt><dd>Construction, industrial or environmental products</dd></div>
+   <div><dt>Data</dt><dd>Four river sites against the five-year average</dd></div>
+   <div><dt>Output</dt><dd>Research poster</dd></div>
+  </dl>
+ </div></div>
+
+ <div class="band" style="padding-top:0"><div class="wrap">
+  <div class="plate">
+   <h3 style="font-weight:400;margin-bottom:18px">Phosphate in the lower Litani basin, December 2024 (mg/L)</h3>
+   <div class="bars">
+    <div class="brow"><span>Five-year average</span><div class="track"><i style="width:3.2%"></i></div><b>0.154</b></div>
+    <div class="brow"><span>Al-Khardali</span><div class="track"><i class="a" style="width:79.8%"></i></div><b>3.83</b></div>
+    <div class="brow"><span>Al-Ghandourieh</span><div class="track"><i class="a" style="width:83.3%"></i></div><b>4.0</b></div>
+    <div class="brow"><span>Terflsieh</span><div class="track"><i class="a" style="width:100%"></i></div><b>4.8</b></div>
+    <div class="brow"><span>Al-Qassimieh</span><div class="track"><i class="a" style="width:54.8%"></i></div><b>2.63</b></div>
+   </div>
+   <p style="margin:18px 0 0;color:var(--mute);font-size:15px">Phosphorus showed the same pattern: 0.86–1.55 mg/L at the four sites against a five-year average of 0.054 mg/L. Other parameters were close to previous years, and the upper basin showed no significant change.</p>
+  </div>
+  <p class="cap"><span>Fig. 7. Values read from the poster's charts. Data from the National Litani River Authority.</span><span>Poster results</span></p>
+
+  <div class="sec" style="margin-top:28px"><h3>The study</h3><div>
+   <p>The 2024 war damaged Lebanon's water infrastructure, which was already weakened by the 2019 economic crisis. The study used water samples from four sites in the lower Litani basin: Al-Khardali, Al-Ghandourieh, Terflsieh and Al-Qassimieh. These were analysed under the river authority's standard testing guidelines and compared with the previous five years. Phosphorus and phosphate levels were about 20 times higher than in the past five years, with no natural cause.</p>
+  </div></div>
+  <div class="sec"><h3>Proposed solution</h3><div>
+   <p><strong>PhosphaGlow</strong> is a bioluminescent algae filter. Genetically engineered <em>Chlorella</em> would live in floating transparent tubes, and a small solar pump would move river water through them. The algae absorb phosphate and glow when levels rise, so the filter is also a visible sensor. Saturated algae are harvested, replaced, and dried into organic fertilizer.</p>
+  </div></div>
+  <div class="sec"><h3>Reflection</h3><div>
+   <p class="big">This project put chemical engineering next to a crisis close to home.</p>
+   <p>Reading river data taught me what my later DLS work confirmed: a value only means something against a baseline. The twentyfold jump was striking because we compared it with five years of records, not because the number was large in itself. Designing PhosphaGlow made me think about the users of a treatment system as well as its chemistry: it has to be cheap, safe, run on solar power, and make a hidden problem visible to the public. The same mix of nutrient uptake by microbes and practical limits came back in my bioremediation review the following year.</p>
+  </div></div>
+  <div class="sec"><h3>Evidence</h3><div>
+   <a href="img/litani-poster.jpg" target="_blank" rel="noopener"><img class="poster" src="img/litani-poster.jpg" alt="Challenges of Water Usage in Times of Crisis poster, IBDAA 2025" loading="lazy"></a>
+   <p class="cap"><span>The IBDAA 2025 poster. Select to open full size.</span></p>
+  </div></div>
+  <nav class="pn" aria-label="Sheet navigation"><a href="#urea-phosphate"><small>Previous</small>Urea phosphate</a><a href="#highlights" style="text-align:right"><small>Next</small>Highlights</a></nav>
+ </div></div>
+</section>
+
+<!-- ============ HIGHLIGHTS ============ -->
+<section class="view" data-view="highlights">
+ <div class="band"><div class="wrap">
+  <p class="k">Highlights</p><h1>Beyond the coursework</h1>
+  <p class="lede">Leadership in AIChE, teaching, and the honours that marked the way.</p>
+ </div></div>
+ <div class="band" style="padding-top:0"><div class="wrap">
+  <div class="stats" style="margin-bottom:36px">
+   <div><b>150+</b><span>attendees at the 2025 AIChE Lebanon regional conference</span></div>
+   <div><b>30+</b><span>sponsors secured</span></div>
+   <div><b>50+</b><span>students on the industrial visit to Jordan</span></div>
+   <div><b>2×</b><span>Dean's Honor List</span></div>
+  </div>
+  <h2 style="margin-bottom:18px">Leadership</h2>
+  <div class="tl">
+   <time>Sep 2025 – now</time><div><h3>Middle East Regional Liaison, AIChE Executive Student Committee</h3><p>I coordinate communication between AIChE student chapters across the Middle East and the Regional Chair.</p></div>
+   <time>Jun 2025 – May 2026</time><div><h3>Vice President, AIChE AUB Student Chapter</h3><p>Oversaw subcommittees, supported strategic planning, and organized an industrial site visit to Jordan for more than 50 chemical engineering students.</p></div>
+   <time>Sep 2024 – Jun 2025</time><div><h3>Head of Communications and Public Relations</h3><p>Secured more than 30 sponsors and co-organized the 2025 AIChE Lebanon Student Regional Conference, with over 150 attendees.</p></div>
+   <time>Sep 2023 – Jun 2024</time><div><h3>Public Relations Officer</h3><p>My first role in the chapter.</p></div>
+  </div>
+  <h2 style="margin:44px 0 18px">Teaching</h2>
+  <div class="tl">
+   <time>Sep 2025 – now</time><div><h3>Volunteer Teaching Assistant, Fluid Mechanics and Chemical Engineering Principles</h3><p>I lead recitations and help first- and second-year students apply core concepts and problem-solving methods.</p></div>
+  </div>
+  <h2 style="margin:44px 0 18px">Honours and education</h2>
+  <div class="tl">
+   <time>2023–24, 2025–26</time><div><h3>Dean's Honor List, Spring semesters</h3><p>American University of Beirut, B.E. Chemical Engineering, expected June 2027.</p></div>
+   <time>Jun 2022</time><div><h3>International Baccalaureate, 40/45</h3><p>St Christopher's School, Bahrain. Higher Level Physics, grade 7.</p></div>
+  </div>
+  <div class="sec" style="margin-top:36px"><h3>Skills</h3><div class="chips">
+   <span>Aspen Plus</span><span>Aspen HYSYS</span><span>MATLAB</span><span>Python</span><span>LabVIEW</span><span>LOOP-PRO</span><span>AutoCAD</span><span>Fusion 360</span><span>Excel</span><span>DLS</span><span>Flash nanoprecipitation</span><span>English and Arabic, fluent</span>
+  </div></div>
+  <div class="sec"><h3>Reflection</h3><div>
+   <p class="big">Running a conference taught me to find what someone else needs and offer it, before I asked them for anything.</p>
+   <p>Finding sponsors meant explaining why the event mattered to each of them. Teaching recitations meant explaining a concept three different ways until one landed. I used both skills again when interviewing stakeholders for Roof-Reflect and when reporting lab results to my supervisor. They are the core of the technical sales and management career I am working toward.</p>
+  </div></div>
+  <nav class="pn" aria-label="Sheet navigation"><a href="#litani-water"><small>Previous</small>Litani River water</a><a href="#reflection" style="text-align:right"><small>Next</small>Reflection</a></nav>
+ </div></div>
+</section>
+
+<!-- ============ REFLECTION ============ -->
+<section class="view" data-view="reflection">
+ <div class="band"><div class="wrap">
+  <p class="k">Reflection and direction</p><h1>One lesson, learned many times</h1>
+  <p class="lede">Looking across these sheets, the same idea kept returning in different forms. Here is how my thinking developed, and where I plan to take it.</p>
+ </div></div>
+ <div class="band" style="padding-top:0"><div class="wrap">
+  <div class="plate">
+   <table class="stack">
+    <thead><tr><th>Where</th><th>The tempting single number</th><th>What we did instead</th></tr></thead>
+    <tbody>
+     <tr><td><a href="#internship">Internship</a></td><td>The first DLS particle size</td><td>Read the PDI, the distribution and the appearance, repeated runs, and tracked storage stability</td></tr>
+     <tr><td><a href="#roof-reflect">Roof-Reflect</a></td><td>A brand-new product's performance</td><td>Designed to aged performance, and stress-tested the screening ranking under six weightings</td></tr>
+     <tr><td><a href="#process-control">Process control</a></td><td>One tuning correlation</td><td>Compared IMC, Ziegler–Nichols and Cohen–Coon against the same disturbances</td></tr>
+     <tr><td><a href="#litani-water">Litani River study</a></td><td>A phosphate reading on its own</td><td>Compared four sites against a five-year baseline before calling it abnormal</td></tr>
+     <tr><td><a href="#fyp">Final year project</a></td><td>The most attractive technology</td><td>Screened four routes and chose the one we could model credibly with real kinetics</td></tr>
+    </tbody>
+   </table>
+  </div>
+  <p class="cap"><span>Fig. 8. The same habit, applied in different settings.</span></p>
+
+  <div class="sec" style="margin-top:28px"><h3>Strengths</h3><div>
+   <ul>
+    <li><strong>Judgment with data.</strong> I can tell a real signal from an artefact, and I say what the data cannot yet show, such as results that were not yet available when a project ended.</li>
+    <li><strong>Organization.</strong> I kept traceable records for many formulations across time and storage, and helped divide and assemble a five-person design report.</li>
+    <li><strong>Communication.</strong> Sponsors, students, stakeholders and supervisors each needed the same facts explained differently.</li>
+   </ul>
+  </div></div>
+  <div class="sec"><h3>Challenges</h3><div>
+   <ul>
+    <li><strong>Uncertainty.</strong> Lab work did not move in a straight line. I learned to plan repeats and keep working without a clean answer.</li>
+    <li><strong>Changing scope.</strong> Our final year project changed direction mid-semester. Adapting meant redoing the screening rather than holding on to the first plan.</li>
+    <li><strong>Business experience.</strong> My commercial skills so far come from coursework economics and AIChE sponsorship, not from a company. Gaining direct experience with customers, pricing and markets is my main goal after graduation.</li>
+   </ul>
+  </div></div>
+  <div class="sec"><h3>Other perspectives</h3><div>
+   <p>Supervisors taught me when to flag a result rather than fix it myself. Stakeholders showed us that comfort at night and cost up front mattered more than peak performance. Working with a biology lab showed me what "ready for testing" means to someone else. Society runs through every sheet: Lebanon's waste, its generator bills, its rivers and its imported fuel are the reasons these designs exist.</p>
+  </div></div>
+  <div class="sec"><h3>Where I am heading</h3><div>
+   <p class="big">I want to work in technical sales and management, with an engineer's understanding behind every conversation.</p>
+   <p>My background is deeply technical, and I see that as my advantage. A technical sales engineer or manager in materials or petrochemicals has to understand a product well enough to match it to a customer's process, answer hard questions honestly and know its limits. These projects already pushed me that way. Roof-Reflect began with customer interviews and ended with pricing, payback and market share. The final year project asks whether a fuel can compete in the Lebanese market, not only whether it can be made. Securing more than 30 sponsors for a conference was, in practice, my first sales role: understanding what each partner needed and showing them the value.</p>
+   <p>Next semester I will finish the final year project's simulation, HAZOP and economic study, and I will pay particular attention to the economics and market sections. After graduating in 2027, I plan to look for roles in technical sales, business development or project management in materials and petrochemicals. I will strengthen the business side through work experience, and later possibly a management qualification, while keeping my technical knowledge current. The habit I want to bring is the one this portfolio records: look past the first number, test the assumption, and say clearly what is still unknown. In sales and management, that is what builds trust.</p>
+  </div></div>
+  <nav class="pn" aria-label="Sheet navigation"><a href="#highlights"><small>Previous</small>Highlights</a><a href="#home" style="text-align:right"><small>Back to</small>Home</a></nav>
+ </div></div>
+</section>
+</main>
+
+<footer class="band" style="border-top:1px solid var(--line)"><div class="wrap" style="display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap">
+ <span>Carol Hashem · B.E. Chemical Engineering, American University of Beirut</span>
+ <span>carol.hashem@hotmail.com</span>
+</div></footer>
+
+<script>
+{
+const views=[...document.querySelectorAll('.view')];
+const navLinks=[...document.querySelectorAll('header nav a[href^="#"]')];
+const projectViews=['projects','roof-reflect','bioremediation','process-control','urea-phosphate','litani-water'];
+const fo=document.querySelector('#fopdt svg');
+function drawFOPDT(){
+  const W=fo.clientWidth,H=fo.clientHeight;if(!W)return;
+  const K=0.268,tau=0.274,th=0.101,t0=0.2,tmax=2.2,L=46,R=24,Tp=26,B=38;
+  const x=t=>L+t/tmax*(W-L-R), yo=v=>Tp+(1-v/(K*1.15))*(H-Tp-B);
+  let s='';
+  [0,0.1,0.2,0.3].forEach(v=>{if(v>K*1.15)return;s+=`<line x1="${L}" x2="${W-R}" y1="${yo(v)}" y2="${yo(v)}" stroke="var(--line)"/><text x="${L-8}" y="${yo(v)+4}" text-anchor="end" font-size="12" fill="var(--mute)">${v}</text>`});
+  for(let t=0;t<=2;t+=0.5)s+=`<text x="${x(t)}" y="${H-16}" text-anchor="middle" font-size="12" fill="var(--mute)">${t} min</text>`;
+  s+=`<polyline fill="none" stroke="currentColor" stroke-width="1" stroke-dasharray="3 4" points="${x(0)},${yo(0)} ${x(t0)},${yo(0)} ${x(t0)},${yo(K)} ${x(tmax)},${yo(K)}"/>`;
+  const pts=[];for(let i=0;i<=200;i++){const t=i/200*tmax;const v=t<t0+th?0:K*(1-Math.exp(-(t-t0-th)/tau));pts.push(x(t)+','+yo(v))}
+  s+=`<polyline fill="none" stroke="var(--acc)" stroke-width="2.2" points="${pts.join(' ')}"/>`;
+  const v63=K*0.632;
+  s+=`<line x1="${x(t0)}" x2="${x(t0+th)}" y1="${yo(0)-10}" y2="${yo(0)-10}" stroke="currentColor"/><text x="${x(t0)-4}" y="${yo(0)-16}" text-anchor="end" font-size="12" fill="currentColor">θ = 0.101</text>`;
+  s+=`<line x1="${x(t0+th)}" x2="${x(t0+th+tau)}" y1="${yo(v63)}" y2="${yo(v63)}" stroke="currentColor" stroke-dasharray="2 3"/><circle cx="${x(t0+th+tau)}" cy="${yo(v63)}" r="3.5" fill="var(--acc)"/><text x="${x(t0+th+tau)+8}" y="${yo(v63)+16}" font-size="12" fill="currentColor">63% at θ + τ</text>`;
+  s+=`<text x="${x(1.2)}" y="${yo(K)-8}" font-size="12" fill="var(--mute)">${W<520?'Kp·Δu':'Steady state, Kp × step'}</text>`;
+  fo.innerHTML=s;
+}
+const roF=new ResizeObserver(drawFOPDT);roF.observe(fo);
+function route(){
+  let h=(location.hash||'#home').slice(1);
+  if(!views.some(v=>v.dataset.view===h))h='home';
+  views.forEach(v=>v.classList.toggle('on',v.dataset.view===h));
+  const navKey=projectViews.includes(h)?'projects':h;
+  navLinks.forEach(a=>{if(a.getAttribute('href')==='#'+navKey)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
+  window.scrollTo(0,0);
+  if(h==='process-control')drawFOPDT();
+}
+window.addEventListener('hashchange',route);
+route();
+}
+</script>
+</body>
+</html>
